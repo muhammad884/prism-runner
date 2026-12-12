@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>PRISM RUNNER</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<pre id="err"></pre>
+<noscript>PRISM RUNNER needs JavaScript.</noscript>
+<script>
+(function () {
+  var box = document.getElementById('err');
+  function show(m) { box.style.display = 'block'; box.textContent += m + '\n'; }
+  window.onerror = function (msg, src, line) {
+    show('ERROR: ' + msg + ' @' + String(src).split('/').pop() + ':' + line);
+  };
+  window.addEventListener('unhandledrejection', function (e) {
+    show('PROMISE: ' + ((e.reason && e.reason.message) || e.reason));
+  });
+  setTimeout(function () {
+    if (!window.__booted) show('Game did not start. A file is missing or broken. Run: sh check.sh');
+  }, 2500);
+})();
+</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>
